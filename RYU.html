@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>発注チェックリスト - ケン</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f0;
+    --surface: #ffffff;
+    --surface2: #efefea;
+    --border: #e0e0d8;
+    --accent: #2e7d32;
+    --accent2: #ff6b35;
+    --text: #1a1a1a;
+    --text-muted: #999;
+    --checked-bg: #f0f7f0;
+    --checked-border: #a5d6a7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 120px;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 20px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h1 span.tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .tab.on {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .main { padding: 0 16px; max-width: 600px; margin: 0 auto; }
+  .page { display: none; }
+  .page.on { display: block; }
+
+  .category { margin-top: 20px; }
+  .cat-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 0 4px; }
+  .cat-icon { font-size: 16px; }
+  .cat-name { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-muted); }
+  .cat-count { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); margin-left: auto; }
+
+  .items { display: flex; flex-direction: column; gap: 4px; }
+  .item {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    gap: 12px;
+    transition: transform 0.1s;
+  }
+  .item:active { transform: scale(0.98); }
+  .item.checked { background: var(--checked-bg); border-color: var(--checked-border); }
+
+  .checkbox {
+    width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 5px;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .item.checked .checkbox { background: var(--accent); border-color: var(--accent); }
+  .checkmark { display: none; color: #fff; font-size: 12px; font-weight: 900; }
+  .item.checked .checkmark { display: block; }
+
+  .item-info { flex: 1; min-width: 0; }
+  .item-name { font-size: 14px; font-weight: 500; }
+  .item.checked .item-name { color: var(--text-muted); text-decoration: line-through; }
+  .item-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+  .qty-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .qty-btn {
+    width: 28px; height: 28px; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; font-size: 16px; display: flex; align-items: center; justify-content: center;
+  }
+
+  .note-badge { font-size: 9px; background: var(--accent2); color: #fff; padding: 2px 5px; border-radius: 3px; font-weight: 700; flex-shrink: 0; }
+
+  /* 履歴カード */
+  .hcard { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 12px; overflow: hidden; }
+  .hcard-hd { padding: 10px 15px; background: var(--surface2); display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+  .hchips { padding: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .hchip { font-size: 11px; background: #e8f5e9; color: var(--accent); padding: 3px 8px; border-radius: 4px; font-weight: 500; }
+  .hcard-ft { padding: 8px 15px; text-align: right; border-top: 1px solid var(--border); }
+
+  .bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+    border-top: 1px solid var(--border); padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    display: flex; gap: 8px; z-index: 101;
+  }
+
+  .btn { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); flex: 0 0 auto; }
+
+  .toast {
+    position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px;
+    font-size: 12px; z-index: 1000; opacity: 0; transition: 0.3s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    z-index: 200; padding: 20px; align-items: flex-end;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal { background: var(--surface); border-radius: 16px; width: 100%; max-width: 500px; margin: 0 auto; overflow: hidden; }
+  .modal-header { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .modal-body { padding: 20px; }
+  .line-preview { background: var(--surface2); border-radius: 10px; padding: 15px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; border: 1px solid var(--border); }
+  .modal-footer { padding: 15px 20px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>📦 発注リスト <span class="tag">ケン</span></h1>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tab-order" onclick="switchTab('order')">✏️ 発注入力</button>
+    <button class="tab" id="tab-hist" onclick="switchTab('hist')">🕐 履歴</button>
+  </div>
+  <div class="progress-wrap" id="progRow">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 0</div>
+  </div>
+</header>
+
+<div class="main">
+  <div class="page on" id="page-order"></div>
+  <div class="page" id="page-hist"></div>
+</div>
+
+<div class="bottom-bar" id="bot">
+  <button class="btn btn-secondary" onclick="resetAll()">リセット</button>
+  <button class="btn btn-primary" onclick="openModal()">📋 LINEメッセージ作成</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📱 メッセージ確認</div>
+      <button style="border:none;background:none;font-size:20px;" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body"><div class="line-preview" id="linePreview"></div></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">閉じる</button>
+      <button class="btn btn-primary" onclick="copyAndSend()">コピーしてLINEを開く</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  { icon: '🍺', name: 'ビール', items: [
+    { id: 'b1', name: 'トリプル生樽 (15L) 安い方', sub: '@9,120円' },
+    { id: 'b2', name: 'サントリー プレミアムモルツ (15L)', sub: '@9,760円' },
+    { id: 'b3', name: 'モルツ 生樽ビール', sub: '' },
+    { id: 'b4', name: '慶祝ラベル 瓶ビール', sub: '要事前確認', note: '要確認' },
+  ]},
+  { icon: '🍗', name: '肉類', items: [
+    { id: 'm1', name: '鶏モモ', sub: '1枚 = 約1P' },
+    { id: 'm2', name: 'レバー', sub: '' },
+  ]},
+  { icon: '🥚', name: '卵・豆類', items: [
+    { id: 'e1', name: 'うずら卵', sub: '' },
+    { id: 'e2', name: '茶豆（枝豆）', sub: '' },
+  ]},
+  { icon: '🍟', name: '冷凍・加工', items: [
+    { id: 'f1', name: 'ポテトフライ（メガクラ）', sub: '' },
+  ]},
+  { icon: '🧂', name: '調味料', items: [
+    { id: 's1', name: '薄口醤油', sub: '取寄せ・金曜配達' },
+    { id: 's2', name: '濃口醤油', sub: '取寄せ・金曜配達' },
+    { id: 's3', name: 'にんにくおろし', sub: '' },
+    { id: 's4', name: '生姜おろし', sub: '' },
+    { id: 's5', name: '塩タレ', sub: '' },
+    { id: 's6', name: '赤ドレッシング', sub: '' },
+    { id: 's7', name: '片栗粉', sub: '' },
+    { id: 's8', name: '酢', sub: '' },
+    { id: 's9', name: 'ごま油', sub: '' },
+    { id: 's10', name: '甜麺醤', sub: '' },
+    { id: 's11', name: '白湯スープ', sub: '' },
+    { id: 's12', name: 'チキンコンソメ', sub: '' },
+  ]}
+];
+
+let state = {};
+const HIST_KEY = 'ken_order_hist';
+
+function init() {
+  CATEGORIES.forEach(cat => {
+    cat.items.forEach(item => {
+      state[item.id] = { checked: false, qty: 1 };
+    });
+  });
+}
+
+function renderOrder() {
+  const container = document.getElementById('page-order');
+  container.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const checkedCount = cat.items.filter(i => state[i.id].checked).length;
+    const catDiv = document.createElement('div');
+    catDiv.className = 'category';
+    catDiv.innerHTML = `
+      <div class="cat-header">
+        <span class="cat-icon">${cat.icon}</span>
+        <span class="cat-name">${cat.name}</span>
+        <span class="cat-count">${checkedCount}/${cat.items.length}</span>
+      </div>
+      <div class="items"></div>
+    `;
+    const itemContainer = catDiv.querySelector('.items');
+    cat.items.forEach(item => {
+      const s = state[item.id];
+      const itemEl = document.createElement('div');
+      itemEl.className = 'item' + (s.checked ? ' checked' : '');
+      itemEl.innerHTML = `
+        <div class="checkbox"><span class="checkmark">✓</span></div>
+        <div class="item-info">
+          <div class="item-name">${item.name}</div>
+          ${item.sub ? `<div class="item-sub">${item.sub}</div>` : ''}
+        </div>
+        ${item.note ? `<span class="note-badge">${item.note}</span>` : ''}
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="changeQty(event,'${item.id}',-1)">−</button>
+          <span class="qty-val">${s.qty}</span>
+          <button class="qty-btn" onclick="changeQty(event,'${item.id}',1)">＋</button>
+        </div>
+      `;
+      itemEl.onclick = (e) => { if(!e.target.closest('.qty-btn')) toggle(item.id); };
+      itemContainer.appendChild(itemEl);
+    });
+    container.appendChild(catDiv);
+  });
+  updateProg();
+}
+
+function toggle(id) { state[id].checked = !state[id].checked; renderOrder(); }
+
+function changeQty(e, id, delta) {
+  e.stopPropagation();
+  state[id].qty = Math.max(1, state[id].qty + delta);
+  renderOrder();
+}
+
+function updateProg() {
+  const ids = Object.keys(state);
+  const checked = ids.filter(id => state[id].checked).length;
+  document.getElementById('progressFill').style.width = (checked / ids.length * 100) + '%';
+  document.getElementById('progressLabel').textContent = `${checked} / ${ids.length}`;
+}
+
+function switchTab(t) {
+  document.getElementById('tab-order').className = 'tab' + (t==='order'?' on':'');
+  document.getElementById('tab-hist').className = 'tab' + (t==='hist'?' on':'');
+  document.getElementById('page-order').className = 'page' + (t==='order'?' on':'');
+  document.getElementById('page-hist').className = 'page' + (t==='hist'?' on':'');
+  document.getElementById('progRow').style.visibility = (t==='order'?'visible':'hidden');
+  document.getElementById('bot').style.display = (t==='order'?'flex':'none');
+  if(t==='hist') renderHist();
+}
+
+function resetAll() {
+  if(!confirm('すべてクリアしますか？')) return;
+  init(); renderOrder(); showToast('リセットしました');
+}
+
+function openModal() {
+  const checked = Object.keys(state).filter(id => state[id].checked);
+  if(!checked.length) { showToast('項目を選択してください'); return; }
+  
+  const now = new Date();
+  let msg = `📦 発注リスト（${now.getMonth()+1}/${now.getDate()}）\n\n`;
+  CATEGORIES.forEach(cat => {
+    const sel = cat.items.filter(i => state[i.id].checked);
+    if(!sel.length) return;
+    msg += `【${cat.name}】\n`;
+    sel.forEach(i => msg += `・${i.name} ×${state[i.id].qty}\n`);
+    msg += `\n`;
+  });
+  msg += `宜しくお願いします🙇`;
+  document.getElementById('linePreview').textContent = msg;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('show'); }
+
+function copyAndSend() {
+  const text = document.getElementById('linePreview').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    saveHist();
+    showToast('コピーしました！LINEへ移動します');
+    setTimeout(() => {
+      window.location.href = "https://line.me/R/share?text=" + encodeURIComponent(text);
+    }, 800);
+  });
+}
+
+function saveHist() {
+  const now = new Date();
+  const date = `${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`;
+  const time = `${now.getHours()}:${now.getMinutes().toString().padStart(2,'0')}`;
+  const items = [];
+  CATEGORIES.forEach(c => c.items.forEach(i => {
+    if(state[i.id].checked) items.push(`${i.name}×${state[i.id].qty}`);
+  }));
+  const hist = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+  hist.unshift({ date, time, items });
+  localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0,20)));
+}
+
+function renderHist() {
+  const container = document.getElementById('page-hist');
+  const hist = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+  if(!hist.length) { container.innerHTML = '<div style="text-align:center;padding:50px;color:#999;">履歴がありません</div>'; return; }
+  container.innerHTML = hist.map((h, i) => `
+    <div class="hcard">
+      <div class="hcard-hd"><span>${h.date} ${h.time}</span><span>${h.items.length}品</span></div>
+      <div class="hchips">${h.items.map(it => `<span class="hchip">${it}</span>`).join('')}</div>
+      <div class="hcard-ft"><button class="btn btn-secondary" style="padding:5px 12px;font-size:11px;" onclick="delHist(${i})">削除</button></div>
+    </div>
+  `).join('');
+}
+
+function delHist(i) {
+  const hist = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+  hist.splice(i, 1);
+  localStorage.setItem(HIST_KEY, JSON.stringify(hist));
+  renderHist();
+}
+
+function showToast(m) {
+  const t = document.getElementById('toast');
+  t.textContent = m; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+init();
+renderOrder();
+</script>
+</body>
+</html>
