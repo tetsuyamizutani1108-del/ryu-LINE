@@ -32,7 +32,7 @@
   header {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
-    padding: 20px 20px 16px;
+    padding: 16px 20px 12px;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -43,13 +43,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   h1 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 900;
-    letter-spacing: -0.3px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -62,8 +61,6 @@
     color: #fff;
     padding: 2px 7px;
     border-radius: 3px;
-    font-weight: 500;
-    letter-spacing: 1px;
   }
 
   .tabs {
@@ -107,7 +104,6 @@
   .progress-fill {
     height: 100%;
     background: var(--accent);
-    border-radius: 2px;
     transition: width 0.3s ease;
     width: 0%;
   }
@@ -116,17 +112,16 @@
     font-family: 'DM Mono', monospace;
     font-size: 11px;
     color: var(--text-muted);
-    white-space: nowrap;
   }
 
-  .main { padding: 0 16px; max-width: 600px; margin: 0 auto; }
+  .main { padding: 0 12px; max-width: 600px; margin: 0 auto; }
   .page { display: none; }
   .page.on { display: block; }
 
-  .category { margin-top: 20px; }
-  .cat-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 0 4px; }
-  .cat-icon { font-size: 16px; }
-  .cat-name { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-muted); }
+  .category { margin-top: 16px; }
+  .cat-header { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; padding: 0 4px; }
+  .cat-icon { font-size: 14px; }
+  .cat-name { font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; }
   .cat-count { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent); margin-left: auto; }
 
   .items { display: flex; flex-direction: column; gap: 4px; }
@@ -136,12 +131,10 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 10px 14px;
     cursor: pointer;
     gap: 12px;
-    transition: transform 0.1s;
   }
-  .item:active { transform: scale(0.98); }
   .item.checked { background: var(--checked-bg); border-color: var(--checked-border); }
 
   .checkbox {
@@ -153,24 +146,22 @@
   .item.checked .checkmark { display: block; }
 
   .item-info { flex: 1; min-width: 0; }
-  .item-name { font-size: 14px; font-weight: 500; }
+  .item-name { font-size: 14px; font-weight: 600; }
   .item.checked .item-name { color: var(--text-muted); text-decoration: line-through; }
-  .item-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
 
   .qty-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .qty-btn {
-    width: 28px; height: 28px; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 6px; font-size: 16px; display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; font-size: 18px; display: flex; align-items: center; justify-content: center;
+    color: var(--text);
   }
-
-  .note-badge { font-size: 9px; background: var(--accent2); color: #fff; padding: 2px 5px; border-radius: 3px; font-weight: 700; flex-shrink: 0; }
+  .qty-val { font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 700; min-width: 24px; text-align: center; color: var(--accent); }
 
   /* 履歴カード */
-  .hcard { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 12px; overflow: hidden; }
+  .hcard { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 10px; overflow: hidden; }
   .hcard-hd { padding: 10px 15px; background: var(--surface2); display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
-  .hchips { padding: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .hchip { font-size: 11px; background: #e8f5e9; color: var(--accent); padding: 3px 8px; border-radius: 4px; font-weight: 500; }
-  .hcard-ft { padding: 8px 15px; text-align: right; border-top: 1px solid var(--border); }
+  .hchips { padding: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .hchip { font-size: 11px; background: #e8f5e9; color: var(--accent); padding: 2px 8px; border-radius: 4px; }
 
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
@@ -178,13 +169,13 @@
     display: flex; gap: 8px; z-index: 101;
   }
 
-  .btn { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); flex: 0 0 auto; }
 
   .toast {
     position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
-    background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px;
+    background: rgba(0,0,0,0.85); color: #fff; padding: 10px 20px; border-radius: 20px;
     font-size: 12px; z-index: 1000; opacity: 0; transition: 0.3s; pointer-events: none;
   }
   .toast.show { opacity: 1; }
@@ -196,9 +187,9 @@
   .modal-overlay.show { display: flex; }
   .modal { background: var(--surface); border-radius: 16px; width: 100%; max-width: 500px; margin: 0 auto; overflow: hidden; }
   .modal-header { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-  .modal-body { padding: 20px; }
+  .modal-body { padding: 15px; }
   .line-preview { background: var(--surface2); border-radius: 10px; padding: 15px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; border: 1px solid var(--border); }
-  .modal-footer { padding: 15px 20px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+  .modal-footer { padding: 12px 15px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
 </style>
 </head>
 <body>
@@ -246,40 +237,40 @@
 <script>
 const CATEGORIES = [
   { icon: '🍺', name: 'ビール', items: [
-    { id: 'b1', name: 'トリプル生樽 (15L) 安い方', sub: '@9,120円' },
-    { id: 'b2', name: 'サントリー プレミアムモルツ (15L)', sub: '@9,760円' },
-    { id: 'b3', name: 'モルツ 生樽ビール', sub: '' },
-    { id: 'b4', name: '慶祝ラベル 瓶ビール', sub: '要事前確認', note: '要確認' },
+    { id: 'b1', name: 'トリプル生樽 (15L) 安い方' },
+    { id: 'b2', name: 'サントリー プレミアムモルツ (15L)' },
+    { id: 'b3', name: 'モルツ 生樽ビール' },
+    { id: 'b4', name: '慶祝ラベル 瓶ビール' },
   ]},
   { icon: '🍗', name: '肉類', items: [
-    { id: 'm1', name: '鶏モモ', sub: '1枚 = 約1P' },
-    { id: 'm2', name: 'レバー', sub: '' },
+    { id: 'm1', name: '鶏モモ' },
+    { id: 'm2', name: 'レバー' },
   ]},
   { icon: '🥚', name: '卵・豆類', items: [
-    { id: 'e1', name: 'うずら卵', sub: '' },
-    { id: 'e2', name: '茶豆（枝豆）', sub: '' },
+    { id: 'e1', name: 'うずら卵' },
+    { id: 'e2', name: '茶豆（枝豆）' },
   ]},
   { icon: '🍟', name: '冷凍・加工', items: [
-    { id: 'f1', name: 'ポテトフライ（メガクラ）', sub: '' },
+    { id: 'f1', name: 'ポテトフライ（メガクラ）' },
   ]},
   { icon: '🧂', name: '調味料', items: [
-    { id: 's1', name: '薄口醤油', sub: '取寄せ・金曜配達' },
-    { id: 's2', name: '濃口醤油', sub: '取寄せ・金曜配達' },
-    { id: 's3', name: 'にんにくおろし', sub: '' },
-    { id: 's4', name: '生姜おろし', sub: '' },
-    { id: 's5', name: '塩タレ', sub: '' },
-    { id: 's6', name: '赤ドレッシング', sub: '' },
-    { id: 's7', name: '片栗粉', sub: '' },
-    { id: 's8', name: '酢', sub: '' },
-    { id: 's9', name: 'ごま油', sub: '' },
-    { id: 's10', name: '甜麺醤', sub: '' },
-    { id: 's11', name: '白湯スープ', sub: '' },
-    { id: 's12', name: 'チキンコンソメ', sub: '' },
+    { id: 's1', name: '薄口醤油' },
+    { id: 's2', name: '濃口醤油' },
+    { id: 's3', name: 'にんにくおろし' },
+    { id: 's4', name: '生姜おろし' },
+    { id: 's5', name: '塩タレ' },
+    { id: 's6', name: '赤ドレッシング' },
+    { id: 's7', name: '片栗粉' },
+    { id: 's8', name: '酢' },
+    { id: 's9', name: 'ごま油' },
+    { id: 's10', name: '甜麺醤' },
+    { id: 's11', name: '白湯スープ' },
+    { id: 's12', name: 'チキンコンソメ' },
   ]}
 ];
 
 let state = {};
-const HIST_KEY = 'ken_order_hist';
+const HIST_KEY = 'ken_order_hist_v2';
 
 function init() {
   CATEGORIES.forEach(cat => {
@@ -313,9 +304,7 @@ function renderOrder() {
         <div class="checkbox"><span class="checkmark">✓</span></div>
         <div class="item-info">
           <div class="item-name">${item.name}</div>
-          ${item.sub ? `<div class="item-sub">${item.sub}</div>` : ''}
         </div>
-        ${item.note ? `<span class="note-badge">${item.note}</span>` : ''}
         <div class="qty-wrap">
           <button class="qty-btn" onclick="changeQty(event,'${item.id}',-1)">−</button>
           <span class="qty-val">${s.qty}</span>
@@ -356,7 +345,7 @@ function switchTab(t) {
 }
 
 function resetAll() {
-  if(!confirm('すべてクリアしますか？')) return;
+  if(!confirm('選択をすべてクリアしますか？')) return;
   init(); renderOrder(); showToast('リセットしました');
 }
 
